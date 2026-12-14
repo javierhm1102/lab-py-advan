@@ -1,0 +1,81 @@
+Intel(R) Parallel Studio XE 2020 Update 2 for Linux*
+Copyright 2009-2020 Intel Corporation.
+Máquina: mendel | Job: 23301 | CPUs reservadas: 8 | Mon Dec 14 14:42:59 CET 2026
+
+//////////////////////////////////////////////////
+ value = 100000000 | núcleos = 1
+//////////////////////////////////////////////////
+value = 100,000,000 | NPROC = 1 | núcleos disponibles = 80
+Time taken by reduction operation using a function: 17.4 s ± 85.9 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+And the result of the sum of numbers in the range [0, value) is: 49996996.230816685
+
+Time taken by reduction operation using numpy.sum(): 64.1 ms ± 1.71 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Now, the result using numpy.sum(): 49996996.23084184 
+
+Numba secuencial: 115 ms ± 59.4 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Resultado: 49996996.230816685
+Pool con 1 procesos: 1.82 s ± 328 μs per loop (mean ± std. dev. of 2 runs, 1 loop each)
+Resultado: 49996996.230816685
+Numba prange con 1 hilos: 115 ms ± 968 ns per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Resultado: 49996996.230816685
+RESUMEN value=100000000 NPROC=1 | original=17.3807s numpy=0.0641s numba=0.1154s pool=1.8197s prange=0.1154s | speedup pool=0.06x prange=1.00x (vs numba secuencial)
+Tiempo total: real 95.698s	user 84.323s	sys 5.438s
+
+//////////////////////////////////////////////////
+ value = 100000000 | núcleos = 2
+//////////////////////////////////////////////////
+value = 100,000,000 | NPROC = 2 | núcleos disponibles = 80
+Time taken by reduction operation using a function: 17.4 s ± 99 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+And the result of the sum of numbers in the range [0, value) is: 50005114.11477325
+
+Time taken by reduction operation using numpy.sum(): 64.1 ms ± 623 ns per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Now, the result using numpy.sum(): 50005114.1147776 
+
+Numba secuencial: 116 ms ± 146 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Resultado: 50005114.11477325
+Pool con 2 procesos: 1.5 s ± 2.59 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+Resultado: 50005114.11476748
+Numba prange con 2 hilos: 61 ms ± 89.6 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Resultado: 50005114.11476748
+RESUMEN value=100000000 NPROC=2 | original=17.3773s numpy=0.0641s numba=0.1155s pool=1.4976s prange=0.0610s | speedup pool=0.08x prange=1.89x (vs numba secuencial)
+Tiempo total: real 88.030s	user 84.431s	sys 5.442s
+
+//////////////////////////////////////////////////
+ value = 100000000 | núcleos = 4
+//////////////////////////////////////////////////
+value = 100,000,000 | NPROC = 4 | núcleos disponibles = 80
+Time taken by reduction operation using a function: 17.4 s ± 34.2 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+And the result of the sum of numbers in the range [0, value) is: 49996229.852106184
+
+Time taken by reduction operation using numpy.sum(): 64.1 ms ± 2.29 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Now, the result using numpy.sum(): 49996229.85210162 
+
+Numba secuencial: 116 ms ± 153 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Resultado: 49996229.852106184
+Pool con 4 procesos: 1.34 s ± 620 μs per loop (mean ± std. dev. of 2 runs, 1 loop each)
+Resultado: 49996229.85210812
+Numba prange con 4 hilos: 31.4 ms ± 273 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Resultado: 49996229.85210812
+RESUMEN value=100000000 NPROC=4 | original=17.4000s numpy=0.0641s numba=0.1155s pool=1.3402s prange=0.0314s | speedup pool=0.09x prange=3.68x (vs numba secuencial)
+Tiempo total: real 85.977s	user 84.650s	sys 5.563s
+
+//////////////////////////////////////////////////
+ value = 100000000 | núcleos = 8
+//////////////////////////////////////////////////
+value = 100,000,000 | NPROC = 8 | núcleos disponibles = 80
+Time taken by reduction operation using a function: 17.4 s ± 137 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+And the result of the sum of numbers in the range [0, value) is: 49996892.106005475
+
+Time taken by reduction operation using numpy.sum(): 64.1 ms ± 2.21 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Now, the result using numpy.sum(): 49996892.10598562 
+
+Numba secuencial: 116 ms ± 143 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Resultado: 49996892.106005475
+Pool con 8 procesos: 1.3 s ± 512 μs per loop (mean ± std. dev. of 2 runs, 1 loop each)
+Resultado: 49996892.105985686
+Numba prange con 8 hilos: 22.7 ms ± 178 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Resultado: 49996892.10598568
+RESUMEN value=100000000 NPROC=8 | original=17.4432s numpy=0.0641s numba=0.1155s pool=1.2963s prange=0.0227s | speedup pool=0.09x prange=5.09x (vs numba secuencial)
+Tiempo total: real 85.785s	user 87.222s	sys 5.904s
+
+Fin: Mon Dec 14 14:48:55 CET 2026
