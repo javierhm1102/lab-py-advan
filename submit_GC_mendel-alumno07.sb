@@ -1,0 +1,23 @@
+#!/bin/bash
+#
+# Lab 5 - Extra (3.4): contenido GC (codificación + GC total + ventana deslizante) en paralelo
+# con multiprocessing.Pool y Numba prange, probando 1, 2, 4 y 8 núcleos en la cola de mendel.
+# Parámetros del notebook: N LENGTH W NPROC
+#
+#SBATCH -p hpc-bio-mendel
+#SBATCH -D /home/alumno07/lab5            # directorio de trabajo en mendel (en ibsen: ~/mendel/lab5)
+#SBATCH -J lab5-gc
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8                 # reservo 8 núcleos: el máximo que voy a probar
+#SBATCH -o %x-%j.out                      # salida: lab5-gc-<JobID>.out
+
+module load anaconda/2025.06
+
+TIMEFORMAT=$'Tiempo total: real %3Rs\tuser %3Us\tsys %3Ss'
+echo "Máquina: $(hostname) | Job: $SLURM_JOB_ID | CPUs reservadas: $SLURM_CPUS_PER_TASK | $(date)"
+
+# 10.000 secuencias x 5.000 bases, ventana de 100 bases, probando hasta 8 núcleos
+time ipython GC_content-par-solution-alumno07.ipynb 10000 5000 100 $SLURM_CPUS_PER_TASK
+
+echo
+echo "Fin: $(date)"
